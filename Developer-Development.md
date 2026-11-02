@@ -12,14 +12,10 @@ On macOS with Xcode 27.1 selected:
 xcodebuild -project Compass.xcodeproj -scheme Compass \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 bash scripts/test-ios
-bash scripts/test-watch
 ```
 
 The test script selects an available iOS 27+ iPhone simulator. Hosted tests inject
 sensor events and time; they do not validate physical sensors or CarPlay operation.
-Watch tests require an available watchOS 27+ simulator paired with an available
-iPhone simulator. Watch runtime and physical-device validation remain incomplete;
-keep its Experimental designation until those gaps are resolved.
 
 On Linux, use Swift 6.4.1 and its bundled swift-format 6.4.1:
 

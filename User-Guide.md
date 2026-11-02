@@ -14,9 +14,6 @@ true north, including reverse movement, rather than where a stationary car point
 CarPlay readings are sampled; iOS controls when the Live Activity is displayed.
 Ordinary Home Screen and Lock Screen widgets are not included.
 
-Apple Watch support is experimental: runtime and device validation are incomplete,
-and it may not work as expected.
-
 ## Using CarPlay
 
 While parked, open Compasslet on iPhone and allow While Using location access with

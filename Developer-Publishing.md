@@ -33,7 +33,6 @@ The upload environment also needs these signing Secrets:
 | `IOS_DISTRIBUTION_P12_PASSWORD` | Password for that `.p12` |
 | `IOS_APP_PROFILE_BASE64` | Base64 iPhone distribution profile |
 | `IOS_ACTIVITY_PROFILE_BASE64` | Base64 Live Activity distribution profile |
-| `WATCH_APP_PROFILE_BASE64` | Base64 Watch distribution profile |
 
 Profiles must match the app's identifiers, entitlements and signing certificate,
 including Apple's approved CarPlay capability. Never commit credential values.
