@@ -1,13 +1,27 @@
 # Publishing
 
-This guide covers the separate upload and metadata jobs introduced by
-[PR #111](https://github.com/lunchbox-labs/Compasslet/pull/111) and [PR #109](https://github.com/lunchbox-labs/Compasslet/pull/109).
-Use it with those workflow changes; they are not yet merged.
+For maintainers preparing App Store and TestFlight builds. [Publish](https://github.com/lunchbox-labs/compasslet/blob/main/.github/workflows/publish.yml)
+runs only manually from `main`. Publishing a GitHub Release or merging a PR does
+not run it. Configure both environments to allow only `main`, with the required
+approvals, before running Publish; release tags do not need access. The workflow
+does not configure credentials or permissions.
 
-For maintainers preparing App Store and TestFlight builds. Publish runs manually
-from `main` or when a stable release is published; merging a PR does not run it.
-Configure the environments and their branch/tag restrictions and approvals before
-running Publish. The workflow does not configure credentials or permissions.
+## GitHub Releases and screenshots
+
+After Apple approves a version, create its version tag and GitHub Release by hand.
+Create the release as a draft against the approved version's commit.
+
+To include screenshots:
+
+1. Run the [Screenshots workflow](https://github.com/lunchbox-labs/compasslet/actions/workflows/screenshots.yml)
+   manually with its `ref` input set to that version tag or commit.
+2. Download the images from the run's `screenshots-run-<run number>` artifact.
+3. Attach the images to the draft GitHub Release, then publish it once all assets
+   are in place.
+
+Published releases are [immutable](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases):
+assets cannot be added, replaced or deleted after publication. Attach screenshots
+while the release is still a draft.
 
 ## Credentials and signing
 
@@ -39,7 +53,7 @@ including Apple's approved CarPlay capability. Never commit credential values.
 GitHub uses a same-named repository secret if an environment secret is absent;
 environment-only isolation therefore requires removing repository duplicates after
 validating their replacements. Do not create a repository fallback for the metadata
-private key. Environment restrictions must allow the intended `main` and release tags.
+private key. Both environments need to allow only `main`.
 
 Keep original private keys securely: GitHub cannot reveal stored secret values and
 Apple permits downloading a `.p8` only once. Moving storage does not require key
