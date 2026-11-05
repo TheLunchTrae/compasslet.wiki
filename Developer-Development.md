@@ -6,36 +6,14 @@ to verify real readings. The interface supports portrait orientation.
 
 ## Checks
 
-On macOS with Xcode 27.1 selected:
+The build and test commands, with the toolchain each needs, are in the
+[Commands](https://github.com/lunchbox-labs/compasslet/blob/main/AGENTS.md#commands)
+section of `AGENTS.md`, which mirrors what CI runs.
 
-```sh
-xcodebuild -project Compass.xcodeproj -scheme Compass \
-  -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
-bash scripts/test-ios
-```
-
-The test script selects an available iOS 27+ iPhone simulator. Hosted tests inject
-sensor events and time; they do not validate physical sensors or CarPlay operation.
-
-On Linux, use Swift 6.4.1 and its bundled swift-format 6.4.1:
-
-```sh
-bash scripts/swift-style check
-swift build --jobs 4 -c release
-swift test --jobs 4
-```
-
-Use `bash scripts/swift-style format` to apply formatting, then run `check` again.
+`bash scripts/swift-style format` applies formatting; run `check` again afterwards.
 The formatter includes tracked and nonignored untracked Swift files, excluding
 symlinks. Generated and vendored output should remain ignored. Xcode uses Swift
 6.4; Apple SDK integration still requires native checks.
-
-With the metadata sync tooling installed, run its offline checks with Python 3
-and OpenSSL; no Apple credentials or network access are needed:
-
-```sh
-python3 -m unittest discover -s scripts/tests -v
-```
 
 ## Device validation
 
