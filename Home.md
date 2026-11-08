@@ -9,3 +9,4 @@ Welcome to the Compasslet wiki!
 
 - [Building and validating](Developer-Development)
 - [Publishing and signing](Developer-Publishing)
+- [State machines and known failure states](Developer-State-Machines)
