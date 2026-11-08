@@ -53,4 +53,5 @@ Invalid input or a stale gap must not be presented as a new reading. See the pub
 API documentation and behavioral tests in `Sources` and `Tests` when changing these
 contracts.
 
-Release maintainers use [Publishing](Developer-Publishing).
+[State Machines](Developer-State-Machines) maps the states and transitions that enforce the
+reading policies above. Release maintainers use [Publishing](Developer-Publishing).
